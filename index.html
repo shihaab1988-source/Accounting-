@@ -250,7 +250,7 @@ function lgOpen(on){document.getElementById('lg').style.display=on?'flex':'none'
 function doLogin(){
  if(typeof firebase==='undefined'){lgMsg('Internet needed to sign in. Check connection and reload.',1);return}
  lgMsg('Opening Google...');var p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
- firebase.auth().signInWithpopup(p).then(function(){lgMsg('Loading your data...')}).catch(function(e){
+ firebase.auth().signInWithPopup(p).then(function(){lgMsg('Loading your data...')}).catch(function(e){
   if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){firebase.auth().signInWithRedirect(p);return}
   if(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request'){lgMsg('');return}
   lgMsg(e.code==='auth/unauthorized-domain'?'This website address is not added in Firebase > Authentication > Authorized domains.':(e.message||'Sign in failed'),1)})}
